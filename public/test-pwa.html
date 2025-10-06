@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PWA Test</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#16a34a">
+</head>
+<body>
+    <h1>PWA Test Page</h1>
+    <p>Check if install prompt appears in Chrome address bar</p>
+    <p>Look for the + icon next to the bookmark star</p>
+    
+    <script>
+        // Test service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('SW registered:', reg))
+                .catch(err => console.log('SW registration failed:', err));
+        }
+        
+        // Test install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('Install prompt available!');
+            deferredPrompt = e;
+        });
+        
+        window.addEventListener('appinstalled', () => {
+            console.log('App installed!');
+        });
+    </script>
+</body>
+</html>

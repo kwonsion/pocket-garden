@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Base64 Icons</title>
+</head>
+<body>
+    <h1>Create Base64 PNG Icons</h1>
+    <canvas id="canvas192" width="192" height="192" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    <canvas id="canvas512" width="512" height="512" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    <br>
+    <button onclick="createIcons()">Create Icons</button>
+    <div id="result"></div>
+    
+    <script>
+        function createIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            // Green background
+            ctx.fillStyle = '#16a34a';
+            ctx.fillRect(0, 0, size, size);
+            
+            // White plant icon
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2 - size*0.1, size*0.25, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Stem
+            ctx.fillRect(size/2 - size*0.02, size/2 + size*0.1, size*0.04, size*0.3);
+            
+            // Leaves
+            ctx.beginPath();
+            ctx.ellipse(size/2 - size*0.15, size/2 + size*0.2, size*0.08, size*0.15, -0.3, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(size/2 + size*0.15, size/2 + size*0.2, size*0.08, size*0.15, 0.3, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+        
+        function createIcons() {
+            // Create 192x192
+            const canvas192 = document.getElementById('canvas192');
+            createIcon(canvas192, 192);
+            const data192 = canvas192.toDataURL('image/png');
+            
+            // Create 512x512
+            const canvas512 = document.getElementById('canvas512');
+            createIcon(canvas512, 512);
+            const data512 = canvas512.toDataURL('image/png');
+            
+            // Download 192x192
+            const link192 = document.createElement('a');
+            link192.download = 'icon-192.png';
+            link192.href = data192;
+            link192.click();
+            
+            // Download 512x512
+            const link512 = document.createElement('a');
+            link512.download = 'icon-512.png';
+            link512.href = data512;
+            link512.click();
+            
+            document.getElementById('result').innerHTML = '<p style="color: green;">Icons created! Download and save to public/icons/ folder</p>';
+        }
+        
+        // Show icons on load
+        window.onload = function() {
+            createIcon(document.getElementById('canvas192'), 192);
+            createIcon(document.getElementById('canvas512'), 512);
+        };
+    </script>
+</body>
+</html>
